@@ -1,0 +1,118 @@
+# API Contracts: Frontend-Backend Interaction for Todo App
+
+## HTTP Client Interface
+**Description**: API client interface for communicating with the FastAPI backend
+
+### Methods
+
+#### getAllTasks(userId: string): Promise<Task[]>
+**Description**: Retrieve all tasks for a specific user
+- **Path**: `/api/{user_id}/tasks`
+- **Method**: GET
+- **Headers**: None required (unauthenticated)
+- **Response**: 200 OK with array of Task objects
+- **Error responses**: 404 (user not found), 500 (server error)
+
+#### getTaskById(userId: string, taskId: string): Promise<Task>
+**Description**: Retrieve a specific task by ID for a user
+- **Path**: `/api/{user_id}/tasks/{task_id}`
+- **Method**: GET
+- **Headers**: None required (unauthenticated)
+- **Response**: 200 OK with Task object
+- **Error responses**: 404 (task not found), 500 (server error)
+
+#### createTask(userId: string, taskData: TaskCreate): Promise<Task>
+**Description**: Create a new task for a user
+- **Path**: `/api/{user_id}/tasks`
+- **Method**: POST
+- **Headers**: Content-Type: application/json
+- **Body**: TaskCreate object
+- **Response**: 201 Created with new Task object
+- **Error responses**: 400 (validation error), 500 (server error)
+
+#### updateTask(userId: string, taskId: string, taskData: TaskUpdate): Promise<Task>
+**Description**: Update an existing task for a user
+- **Path**: `/api/{user_id}/tasks/{task_id}`
+- **Method**: PUT
+- **Headers**: Content-Type: application/json
+- **Body**: TaskUpdate object
+- **Response**: 200 OK with updated Task object
+- **Error responses**: 404 (task not found), 400 (validation error), 500 (server error)
+
+#### deleteTask(userId: string, taskId: string): Promise<void>
+**Description**: Delete a specific task for a user
+- **Path**: `/api/{user_id}/tasks/{task_id}`
+- **Method**: DELETE
+- **Headers**: None required
+- **Response**: 204 No Content
+- **Error responses**: 404 (task not found), 500 (server error)
+
+#### updateTaskCompletion(userId: string, taskId: string, isCompleted: boolean): Promise<Task>
+**Description**: Update the completion state of a task for a user
+- **Path**: `/api/{user_id}/tasks/{task_id}/complete`
+- **Method**: PATCH
+- **Headers**: Content-Type: application/json
+- **Query**: is_completed parameter
+- **Response**: 200 OK with updated Task object
+- **Error responses**: 404 (task not found), 400 (validation error), 500 (server error)
+
+---
+
+## Frontend Component Contracts
+
+### TaskList Component
+**Props Interface**:
+- `tasks: Task[]` - Array of tasks to display
+- `onTaskClick: (task: Task) => void` - Callback when a task is clicked
+- `onTaskToggle: (task: Task) => void` - Callback when task completion is toggled
+- `onTaskDelete: (taskId: string) => void` - Callback when task is deleted
+
+**Behavior**:
+- Displays tasks in a scrollable list
+- Shows task title and completion status
+- Allows toggling completion status
+- Provides delete functionality
+- Shows loading state when data is being fetched
+
+### TaskForm Component
+**Props Interface**:
+- `initialData?: Partial<Task>` - Initial data for form (optional for create mode)
+- `onSubmit: (taskData: TaskCreate | TaskUpdate) => void` - Callback when form is submitted
+- `onCancel?: () => void` - Optional callback when form is cancelled
+- `isLoading?: boolean` - Whether submit action is in progress
+
+**Behavior**:
+- Renders form fields for task properties
+- Validates inputs before submission
+- Shows loading state during submission
+- Supports both create and update modes
+- Provides cancel functionality
+
+### LoadingSpinner Component
+**Props Interface**:
+- `size?: 'sm' | 'md' | 'lg'` - Size of spinner (default: 'md')
+- `label?: string` - Optional accessibility label
+
+**Behavior**:
+- Shows animated loading indicator
+- Accessible with appropriate ARIA attributes
+- Configurable size for different contexts
+
+---
+
+## State Management Contracts
+
+### TaskStore Interface
+**Methods**:
+- `getTasks(): Task[]` - Get all tasks from store
+- `getTask(id: string): Task | undefined` - Get specific task by ID
+- `addTask(task: Task): void` - Add a new task to store
+- `updateTask(id: string, updates: Partial<Task>): void` - Update task properties
+- `removeTask(id: string): void` - Remove task from store
+- `setLoading(isLoading: boolean): void` - Set loading state
+- `setError(error: string | null): void` - Set error state
+
+**Events**:
+- `tasksChanged`: Emitted when tasks array is modified
+- `loadingChanged`: Emitted when loading state changes
+- `errorChanged`: Emitted when error state changes

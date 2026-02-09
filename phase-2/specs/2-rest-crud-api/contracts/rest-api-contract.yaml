@@ -1,0 +1,193 @@
+# API Contract: REST CRUD API for Tasks
+
+## GET /api/{user_id}/tasks
+**Description**: Retrieve all tasks for a specific user
+
+### Request
+- Method: GET
+- Path: `/api/{user_id}/tasks`
+- Path Parameters:
+  - user_id: UUID of the user whose tasks to retrieve (required)
+- Headers: None required
+- Query Parameters: None
+- Body: None
+
+### Response
+- Success: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "tasks": [
+    {
+      "id": "UUID",
+      "title": "string",
+      "description": "string or null",
+      "is_completed": boolean,
+      "user_id": "UUID",
+      "created_at": "ISO datetime",
+      "updated_at": "ISO datetime"
+    }
+  ]
+}
+```
+
+---
+
+## GET /api/{user_id}/tasks/{id}
+**Description**: Retrieve a specific task for a user
+
+### Request
+- Method: GET
+- Path: `/api/{user_id}/tasks/{id}`
+- Path Parameters:
+  - user_id: UUID of the user (required)
+  - id: UUID of the task (required)
+- Headers: None required
+- Body: None
+
+### Response
+- Success: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "UUID",
+  "title": "string",
+  "description": "string or null",
+  "is_completed": boolean,
+  "user_id": "UUID",
+  "created_at": "ISO datetime",
+  "updated_at": "ISO datetime"
+}
+```
+- Error: 404 Not Found if task doesn't exist
+
+---
+
+## POST /api/{user_id}/tasks
+**Description**: Create a new task for a user
+
+### Request
+- Method: POST
+- Path: `/api/{user_id}/tasks`
+- Path Parameters:
+  - user_id: UUID of the user (required, matched with user_id in request body for validation)
+- Headers:
+  - Content-Type: application/json
+- Body:
+```json
+{
+  "title": "string (required, 1-200 chars)",
+  "description": "string (optional, 0-1000 chars)"
+}
+```
+
+### Response
+- Success: 201 Created
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "UUID",
+  "title": "string",
+  "description": "string or null",
+  "is_completed": false,
+  "user_id": "UUID",
+  "created_at": "ISO datetime",
+  "updated_at": "ISO datetime"
+}
+```
+
+---
+
+## PUT /api/{user_id}/tasks/{id}
+**Description**: Update an existing task for a user
+
+### Request
+- Method: PUT
+- Path: `/api/{user_id}/tasks/{id}`
+- Path Parameters:
+  - user_id: UUID of the user (required)
+  - id: UUID of the task (required)
+- Headers:
+  - Content-Type: application/json
+- Body (all fields optional):
+```json
+{
+  "title": "string (1-200 chars)",
+  "description": "string (0-1000 chars)",
+  "is_completed": boolean
+}
+```
+
+### Response
+- Success: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "UUID",
+  "title": "string",
+  "description": "string or null",
+  "is_completed": boolean,
+  "user_id": "UUID",
+  "created_at": "ISO datetime",
+  "updated_at": "ISO datetime"
+}
+```
+- Error: 404 Not Found if task doesn't exist
+
+---
+
+## DELETE /api/{user_id}/tasks/{id}
+**Description**: Delete a specific task for a user
+
+### Request
+- Method: DELETE
+- Path: `/api/{user_id}/tasks/{id}`
+- Path Parameters:
+  - user_id: UUID of the user (required)
+  - id: UUID of the task (required)
+- Headers: None required
+
+### Response
+- Success: 204 No Content
+- Error: 404 Not Found if task doesn't exist
+
+---
+
+## PATCH /api/{user_id}/tasks/{id}/complete
+**Description**: Toggle the completion state of a task
+
+### Request
+- Method: PATCH
+- Path: `/api/{user_id}/tasks/{id}/complete`
+- Path Parameters:
+  - user_id: UUID of the user (required)
+  - id: UUID of the task (required)
+- Headers:
+  - Content-Type: application/json
+- Body:
+```json
+{
+  "is_completed": boolean (required)
+}
+```
+
+### Response
+- Success: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "UUID",
+  "title": "string",
+  "description": "string or null",
+  "is_completed": boolean,
+  "user_id": "UUID",
+  "created_at": "ISO datetime",
+  "updated_at": "ISO datetime"
+}
+```
+- Error: 404 Not Found if task doesn't exist

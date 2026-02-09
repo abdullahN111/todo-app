@@ -1,0 +1,139 @@
+openapi: 3.0.0
+info:
+  title: JWT Verification API
+  version: 1.0.0
+  description: API contracts for JWT verification middleware in FastAPI application
+
+paths:
+  /secure-endpoint:
+    get:
+      summary: Access protected resource
+      description: Access to this endpoint requires a valid JWT token in the Authorization header
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successfully accessed protected resource
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Access granted to protected resource"
+                  user_id:
+                    type: string
+                    example: "user-123"
+        '401':
+          description: Unauthorized - invalid, expired, or missing token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: "Not authenticated"
+    post:
+      summary: Modify protected resource
+      description: Modification of this resource requires a valid JWT token in the Authorization header
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - data
+              properties:
+                data:
+                  type: string
+      responses:
+        '200':
+          description: Successfully modified protected resource
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Resource modified successfully"
+                  user_id:
+                    type: string
+                    example: "user-123"
+        '401':
+          description: Unauthorized - invalid, expired, or missing token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: "Not authenticated"
+
+  /public-endpoint:
+    get:
+      summary: Access public resource
+      description: Access to this endpoint does not require authentication
+      responses:
+        '200':
+          description: Successfully accessed public resource
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "This is a public resource"
+
+  /user/profile:
+    get:
+      summary: Get user profile
+      description: Retrieve the authenticated user's profile information
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Successfully retrieved user profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id:
+                    type: string
+                    example: "user-123"
+                  email:
+                    type: string
+                    format: email
+                    example: "user@example.com"
+                  name:
+                    type: string
+                    example: "John Doe"
+        '401':
+          description: Unauthorized - invalid, expired, or missing token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: "Not authenticated"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token issued by Better Auth, must be included in Authorization header as "Bearer {token}"
+
+security:
+  - bearerAuth: []

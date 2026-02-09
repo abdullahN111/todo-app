@@ -1,0 +1,179 @@
+# API Contract: Task Operations
+
+## GET /health
+**Description**: Health check endpoint to verify API and database readiness
+
+### Request
+- Method: GET
+- Path: `/health`
+- Headers: None required
+- Query Parameters: None
+- Body: None
+
+### Response
+- Success: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "status": "healthy",
+  "timestamp": "2026-01-19T10:00:00Z",
+  "checks": {
+    "database": "connected",
+    "api": "operational"
+  }
+}
+```
+
+---
+
+# API Contract: Task CRUD Operations
+
+## POST /tasks
+**Description**: Create a new task (unsecured, trusts user_id from request)
+
+### Request
+- Method: POST
+- Path: `/tasks`
+- Headers:
+  - Content-Type: application/json
+- Body:
+```json
+{
+  "title": "string (required, 1-200 chars)",
+  "description": "string (optional, 0-1000 chars)",
+  "user_id": "UUID (required)"
+}
+```
+
+### Response
+- Success: 201 Created
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "UUID",
+  "title": "string",
+  "description": "string or null",
+  "is_completed": false,
+  "user_id": "UUID",
+  "created_at": "ISO datetime",
+  "updated_at": "ISO datetime"
+}
+```
+
+---
+
+## GET /tasks/{task_id}
+**Description**: Retrieve a specific task by ID (unsecured, trusts user_id context)
+
+### Request
+- Method: GET
+- Path: `/tasks/{task_id}`
+- Path Parameters:
+  - task_id: UUID of the task
+- Headers: None required
+
+### Response
+- Success: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "UUID",
+  "title": "string",
+  "description": "string or null",
+  "is_completed": boolean,
+  "user_id": "UUID",
+  "created_at": "ISO datetime",
+  "updated_at": "ISO datetime"
+}
+```
+- Error: 404 Not Found if task doesn't exist
+
+---
+
+## GET /tasks
+**Description**: Retrieve all tasks for a specific user (unsecured, trusts user_id from query param)
+
+### Request
+- Method: GET
+- Path: `/tasks`
+- Query Parameters:
+  - user_id: UUID of the user whose tasks to retrieve (required)
+- Headers: None required
+
+### Response
+- Success: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "tasks": [
+    {
+      "id": "UUID",
+      "title": "string",
+      "description": "string or null",
+      "is_completed": boolean,
+      "user_id": "UUID",
+      "created_at": "ISO datetime",
+      "updated_at": "ISO datetime"
+    }
+  ]
+}
+```
+
+---
+
+## PUT /tasks/{task_id}
+**Description**: Update an existing task (unsecured, trusts user_id context)
+
+### Request
+- Method: PUT
+- Path: `/tasks/{task_id}`
+- Path Parameters:
+  - task_id: UUID of the task
+- Headers:
+  - Content-Type: application/json
+- Body (all fields optional):
+```json
+{
+  "title": "string (1-200 chars)",
+  "description": "string (0-1000 chars)",
+  "is_completed": boolean,
+  "user_id": "UUID"
+}
+```
+
+### Response
+- Success: 200 OK
+- Content-Type: application/json
+- Body:
+```json
+{
+  "id": "UUID",
+  "title": "string",
+  "description": "string or null",
+  "is_completed": boolean,
+  "user_id": "UUID",
+  "created_at": "ISO datetime",
+  "updated_at": "ISO datetime"
+}
+```
+- Error: 404 Not Found if task doesn't exist
+
+---
+
+## DELETE /tasks/{task_id}
+**Description**: Delete a specific task (unsecured, trusts user_id context)
+
+### Request
+- Method: DELETE
+- Path: `/tasks/{task_id}`
+- Path Parameters:
+  - task_id: UUID of the task
+- Headers: None required
+
+### Response
+- Success: 204 No Content
+- Error: 404 Not Found if task doesn't exist
