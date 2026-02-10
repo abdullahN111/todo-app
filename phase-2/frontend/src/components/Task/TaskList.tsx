@@ -12,8 +12,14 @@ interface TaskListProps {
 const TaskList: React.FC<TaskListProps> = ({ tasks, onUpdate, onDelete, onToggleComplete }) => {
   if (tasks.length === 0) {
     return (
-      <div className="text-center py-8">
-        <p className="text-gray-500">No tasks found. Add a new task to get started.</p>
+      <div className="text-center py-16">
+        <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full mb-4">
+          <span className="text-4xl">📝</span>
+        </div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">No tasks yet</h3>
+        <p className="text-gray-500 max-w-sm mx-auto">
+          Start by adding your first task above. Stay organized and boost your productivity!
+        </p>
       </div>
     );
   }

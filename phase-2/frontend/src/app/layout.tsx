@@ -7,8 +7,8 @@ import Header from '@/components/layout/Header';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Todo App',
-  description: 'A simple todo application built with Next.js',
+  title: 'TaskFlow - Modern Task Management',
+  description: 'A beautiful and efficient todo application built with Next.js',
 };
 
 export default function RootLayout({
@@ -21,7 +21,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <AuthProvider>
           <Header />
-          <main className="min-h-screen bg-gray-50">
+          <main className="min-h-screen bg-gradient-to-br from-gray-50 via-gray-100 to-indigo-50">
             {children}
           </main>
         </AuthProvider>

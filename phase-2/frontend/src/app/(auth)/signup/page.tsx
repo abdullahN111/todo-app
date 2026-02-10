@@ -21,8 +21,9 @@ export default function SignupPage() {
   // Show loading while checking auth status
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center h-64">
-        Loading...
+      <div className="flex flex-col justify-center items-center h-64 space-y-4">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <p className="text-gray-600 font-medium">Checking authentication...</p>
       </div>
     );
   }
@@ -38,8 +39,8 @@ export default function SignupPage() {
       await signup({ email, password, name });
 
       // On successful signup, user should be automatically logged in
-      // Redirect to todos
-      router.push('/todos');
+      // Use replace instead of push to avoid going back to signup
+      router.replace('/todos');
     } catch (err: any) {
       setError(err.message || 'An error occurred during signup');
     }
@@ -48,29 +49,44 @@ export default function SignupPage() {
   return (
     <>
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-          Create a new account
-        </h2>
-        <p className="mt-2 text-center text-sm text-gray-600">
-          Or{' '}
-          <Link href="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
-            sign in to your existing account
-          </Link>
-        </p>
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl shadow-lg mb-4">
+            <span className="text-3xl">✓</span>
+          </div>
+          <h2 className="text-3xl font-bold text-gray-900">
+            Create your account
+          </h2>
+          <p className="mt-2 text-gray-600">
+            Already have an account?{' '}
+            <Link href="/login" className="font-semibold text-indigo-600 hover:text-indigo-500 transition-colors">
+              Sign in here
+            </Link>
+          </p>
+        </div>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md">
+        <div className="bg-white py-8 px-6 shadow-xl rounded-2xl border border-gray-100 sm:px-10">
           {error && (
-            <div className="mb-4 text-red-600 text-sm">
-              {error}
+            <div className="mb-6 bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg">
+              <div className="flex items-center">
+                <div className="flex-shrink-0">
+                  <span className="text-red-400 text-xl">⚠️</span>
+                </div>
+                <div className="ml-3">
+                  <p className="text-sm text-red-700 font-medium">{error}</p>
+                </div>
+              </div>
             </div>
           )}
 
           <SignupForm onSubmit={handleSignup} />
 
-          <div className="mt-6 text-center text-sm text-gray-600">
-            By signing up, you agree to our Terms of Service and Privacy Policy.
+          <div className="mt-6 text-center text-xs text-gray-500">
+            By signing up, you agree to our{' '}
+            <span className="text-indigo-600 hover:text-indigo-500 cursor-pointer">Terms of Service</span>
+            {' '}and{' '}
+            <span className="text-indigo-600 hover:text-indigo-500 cursor-pointer">Privacy Policy</span>.
           </div>
         </div>
       </div>

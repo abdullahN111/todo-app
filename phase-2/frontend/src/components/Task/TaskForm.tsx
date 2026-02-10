@@ -49,7 +49,7 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div>
         <Input
           label="Task Title *"
@@ -57,7 +57,7 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Enter task title"
+          placeholder="What needs to be done?"
           error={errors.title}
         />
       </div>
@@ -68,25 +68,30 @@ const TaskForm: React.FC<TaskFormProps> = ({ onSubmit }) => {
           type="text"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Enter task description (optional)"
+          placeholder="Add more details (optional)"
           error={errors.description}
         />
       </div>
-      <div className="flex items-center">
+      <div className="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
         <input
           type="checkbox"
           id="task-completed"
           checked={isCompleted}
           onChange={(e) => setIsCompleted(e.target.checked)}
-          className="h-4 w-4 text-indigo-600 rounded"
+          className="h-5 w-5 text-indigo-600 rounded focus:ring-indigo-500 cursor-pointer"
         />
-        <label htmlFor="task-completed" className="ml-2 block text-sm text-gray-900">
+        <label htmlFor="task-completed" className="ml-3 block text-sm text-gray-700 cursor-pointer select-none">
           Mark as completed
         </label>
       </div>
       <div>
         <Button type="submit" variant="primary">
-          Add Task
+          <span className="flex items-center gap-2">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            Add Task
+          </span>
         </Button>
       </div>
     </form>
